@@ -286,11 +286,22 @@ verschillende voorwaarden.
 | --- | --- | --- |
 | **Code** | Scripts, skills, viewer-code, build- en validatietooling | [MIT](LICENSE) |
 | **Content** | De gemoderniseerde tekst en redactionele toevoegingen (`output/`, `parallelbijbel/`, viewer-data) | [CC BY-SA 4.0](LICENSE-CONTENT) |
+| **Brontekst** | De digitale tekst van de Statenvertaling 1657 in `input.sv/`, afgeleid van de XML van DBNL | Valt niet onder de licenties van dit project; zie hieronder |
 
 De gemoderniseerde tekst mag worden gedeeld en bewerkt (ook
 commercieel), mits met **naamsvermelding** en onder **dezelfde
-licentie**. De onderliggende Statenvertaling 1657 (2e druk) is
-**publiek domein**; de CC-licentie geldt alleen voor de modernisatie en
-de redactionele toevoegingen.
+licentie**. De CC-licentie geldt alleen voor de modernisatie en de
+redactionele toevoegingen, niet voor de Statenvertaling zelf.
+
+De tekst in `input.sv/` is een gecorrigeerde omzetting van de
+XML-uitgave van de Statenvertaling 1657 bij de
+[DBNL](https://www.dbnl.org/tekst/_sta001stat02_01/). Toen dit project
+begon, stond die uitgave daar als ‘Auteursrechtvrij’. Inmiddels
+vermeldt DBNL haar als ‘Auteursrechtelijk beschermd’, met in de titel
+het jaar 1972 van de facsimile-uitgave waarop de digitale tekst
+gebaseerd is. Wie de brontekst wil hergebruiken, kijkt daarom eerst
+naar de voorwaarden van DBNL. Met de scripts in
+[scripts/sv1657_xml2json](scripts/sv1657_xml2json/README.md) download
+je de XML zelf bij DBNL en zet je hem om naar hetzelfde formaat.
 
 Copyright © 2026 Wim Otte.
