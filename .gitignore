@@ -257,3 +257,6 @@ parallelbijbel/__pycache__/
 # Word-bronbestanden achtergrondartikel (alleen PDF in repo)
 achtergrondartikel/*.docx
 achtergrondartikel/.DS_Store
+
+# 1657-tekst uit de DBNL-XML: lokaal opbouwen met scripts/sv1657_xml2json/bouw_input_sv.py
+/input.sv/

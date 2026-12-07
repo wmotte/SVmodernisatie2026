@@ -263,7 +263,8 @@ De modernisatie-pipeline is gelaagd en grotendeels model- en aanbiederonafhankel
 | `scripts/meta_diff_aggregate.py`      | Deterministische aggregator over `docs/diff_hsv_<BOEK>_*.json` — schrijft `output/META/candidates_<BOEK>.json` (carryover, fossiel-lidwoord, latinaat-window, cap-asym) |
 | `refdata/afkortingen.csv`        | SV-afkortingen → moderne notatie                                |
 | `refdata/bible_book_references.csv` | Modern boeknaam → afkorting (`Genesis,Gn.` etc.)             |
-| `input.sv/<BOEK>/`               | Invoer per boek/hoofdstuk (SV1657 + Textus Receptus)            |
+| `input.sv/<BOEK>/`               | Invoer per boek/hoofdstuk (SV1657 + grondtekst); gitignored, lokaal opgebouwd met `scripts/sv1657_xml2json/bouw_input_sv.py` |
+| `input.grondtekst/<BOEK>/`       | Griekse en Hebreeuwse grondtekst per vers (`source_text`), bron voor `input.sv/` |
 | `output/<BOEK>/`                 | Gemoderniseerde verzen — incrementeel, groeit per aanroep       |
 | `memory/verses.db`               | Lokale vectordatabase (gitignored)                              |
 | `memory/process.db`              | Lokale FTS5-procesindex (gitignored)                            |

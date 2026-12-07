@@ -15,8 +15,10 @@ taalmodellen gedaan, langs een streng gecontroleerd proces.
 > 📄 **Begin hier:** [Achtergrondinformatie (PDF)](achtergrondartikel/Achtergrondinformatie.pdf)
 > — een leesstuk over het waarom, de methode en de uitgangspunten.
 
-> 🗂️ **Brontekst:** de 1657-tekst in `input.sv/` komt uit de XML van
-> DBNL. Hoe je die XML zelf downloadt en omzet, en waarom, staat in
+> 🗂️ **Brontekst:** de 1657-tekst staat niet in deze repo. Je bouwt
+> `input.sv/` lokaal op uit de XML van DBNL met
+> `python3 scripts/sv1657_xml2json/bouw_input_sv.py`; de Griekse en
+> Hebreeuwse grondtekst staat in `input.grondtekst/`. Hoe en waarom staat in
 > [scripts/sv1657_xml2json/README.md](scripts/sv1657_xml2json/README.md).
 
 <p align="center">
@@ -92,7 +94,7 @@ voorbeeld-PDF om te lezen. **✓** = alle hoofdstukken gemoderniseerd ·
 <details>
 <summary><strong>Omvang van het NT-broncorpus</strong> — woordtelling per boek (klik om uit te klappen)</summary>
 
-Woordtelling van het volledige SV1657-corpus in `input.sv/`, opgesplitst
+Woordtelling van het volledige SV1657-corpus in `input.sv/` (lokaal opgebouwd), opgesplitst
 naar hoofdtekst (de versproza), kanttekeningen (`<…>`-blokken) en
 introductie (de hoofdstuksamenvattingen plus boekepilogen). De laatste twee
 kolommen tellen de bijbelverwijzingen (`$…$`): het aantal `$…$`-blokken in
@@ -286,22 +288,25 @@ verschillende voorwaarden.
 | --- | --- | --- |
 | **Code** | Scripts, skills, viewer-code, build- en validatietooling | [MIT](LICENSE) |
 | **Content** | De gemoderniseerde tekst en redactionele toevoegingen (`output/`, `parallelbijbel/`, viewer-data) | [CC BY-SA 4.0](LICENSE-CONTENT) |
-| **Brontekst** | De digitale tekst van de Statenvertaling 1657 in `input.sv/`, afgeleid van de XML van DBNL | Valt niet onder de licenties van dit project; zie hieronder |
+| **Brontekst** | De digitale tekst van de Statenvertaling 1657, af te leiden uit de XML van DBNL; niet in deze repo | Valt niet onder de licenties van dit project; zie hieronder |
 
 De gemoderniseerde tekst mag worden gedeeld en bewerkt (ook
 commercieel), mits met **naamsvermelding** en onder **dezelfde
 licentie**. De CC-licentie geldt alleen voor de modernisatie en de
 redactionele toevoegingen, niet voor de Statenvertaling zelf.
 
-De tekst in `input.sv/` is een gecorrigeerde omzetting van de
+De invoer in `input.sv/` is een gecorrigeerde omzetting van de
 XML-uitgave van de Statenvertaling 1657 bij de
-[DBNL](https://www.dbnl.org/tekst/_sta001stat02_01/). Toen dit project
+[DBNL](https://www.dbnl.org/tekst/_sta001stat02_01/). Die map staat
+niet in git; je bouwt hem lokaal op. Toen dit project
 begon, stond die uitgave daar als ‘Auteursrechtvrij’. Inmiddels
 vermeldt DBNL haar als ‘Auteursrechtelijk beschermd’, met in de titel
 het jaar 1972 van de facsimile-uitgave waarop de digitale tekst
 gebaseerd is. Wie de brontekst wil hergebruiken, kijkt daarom eerst
 naar de voorwaarden van DBNL. Met de scripts in
 [scripts/sv1657_xml2json](scripts/sv1657_xml2json/README.md) download
-je de XML zelf bij DBNL en zet je hem om naar hetzelfde formaat.
+je de XML zelf bij DBNL en zet je hem om naar hetzelfde formaat. In de
+repo staat alleen de Griekse en Hebreeuwse grondtekst
+(`input.grondtekst/`).
 
 Copyright © 2026 Wim Otte.

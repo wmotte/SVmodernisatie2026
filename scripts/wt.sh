@@ -14,6 +14,7 @@
 #   Worktrees: $HOME/Desktop/projects/SVmodernisatie2026.wt/<suffix>
 #   memory/   in elke worktree is een symlink naar de main-repo memory/
 #   hsv/      idem symlink — gitignored, anders mist de HSV-spiegel
+#   input.sv/ idem symlink — gitignored, lokaal opgebouwd uit de DBNL-XML
 
 set -euo pipefail
 
@@ -65,6 +66,18 @@ cmd_new() {
         ln -s "$MAIN_REPO/hsv" "$wt_path/hsv"
     fi
 
+    # input.sv/ shared via symlink — gitignored (1657-tekst uit de DBNL-XML,
+    # lokaal opgebouwd met scripts/sv1657_xml2json/bouw_input_sv.py). Zonder
+    # dit vinden validate.py, next_batch.py en de skills geen invoer.
+    if [[ -d "$MAIN_REPO/input.sv" ]]; then
+        if [[ -e "$wt_path/input.sv" ]]; then
+            rm -rf "$wt_path/input.sv"
+        fi
+        ln -s "$MAIN_REPO/input.sv" "$wt_path/input.sv"
+    else
+        echo "LET OP: $MAIN_REPO/input.sv ontbreekt; bouw die eerst met scripts/sv1657_xml2json/bouw_input_sv.py" >&2
+    fi
+
     # .env meekopiëren (staat in .gitignore, dus niet in checkout).
     if [[ -f "$MAIN_REPO/.env" ]]; then
         cp "$MAIN_REPO/.env" "$wt_path/.env"
@@ -110,6 +123,9 @@ cmd_rm() {
     fi
     if [[ -L "$wt_path/hsv" ]]; then
         rm "$wt_path/hsv"
+    fi
+    if [[ -L "$wt_path/input.sv" ]]; then
+        rm "$wt_path/input.sv"
     fi
     git worktree remove "$wt_path"
     # Branch wordt NIET verwijderd — conform GIT_WORKFLOW.md verboden patronen.

@@ -6,7 +6,8 @@ Modernisering van de Statenvertaling 1657 met **maximaal behoud van de
 eigenheid** van de SV: theologische precisie, formele equivalentie t.o.v.
 de brontekst, kanttekeningen, vierkante haken voor toevoegingen door de
 SV-vertalers, en hoofdletterdiscipline. Reikwijdte is het **hele Nieuwe
-Testament**; de invoer per boek staat in `input.sv/<BOEK>/`. Lucas (`LUK`)
+Testament**; de invoer per boek staat in `input.sv/<BOEK>/` (niet in git;
+lokaal opbouwen, zie Setup). Lucas (`LUK`)
 was het eerste boek en is daarom in de voorbeelden hieronder
 oververtegenwoordigd — de principes gelden boek-agnostisch voor elk
 NT-boek met invoer.
@@ -312,6 +313,11 @@ twee batches uit hetzelfde hoofdstuk niet.
 cd /Users/wmotte/Desktop/projects/SVmodernisatie2026
 uv sync
 cp .env.example .env   # vul GOOGLE_API_KEY in
+python3 scripts/sv1657_xml2json/bouw_input_sv.py   # bouwt input.sv/ uit de DBNL-XML + input.grondtekst/
 ```
+
+`input.sv/` staat in `.gitignore`: de 1657-tekst komt uit de XML van DBNL,
+die DBNL als auteursrechtelijk beschermd vermeldt. Commit `input.sv/` nooit.
+Ontbreekt de map, bouw hem dan eerst op met het script hierboven.
 
 Daarna kan elke aanroep direct.

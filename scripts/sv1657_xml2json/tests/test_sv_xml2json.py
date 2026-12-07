@@ -2,8 +2,9 @@
 
     python3 -m unittest discover -s tests -v
 
-De integratietest draait alleen als SV_XML naar de DBNL-XML wijst. input.sv wordt
-gezocht in SV_REPO of twee mappen hoger (als deze map in scripts/ van de repo staat).
+De integratietest draait alleen als SV_XML naar de DBNL-XML wijst. De grondtekst komt
+uit input.grondtekst/ en de vergelijking gaat tegen input.sv/, beide twee mappen hoger
+(als deze map in scripts/ van de repo staat) of via SV_GRONDTEKST en SV_REPO.
 """
 from __future__ import annotations
 
@@ -188,15 +189,24 @@ class RepoPatchTest(unittest.TestCase):
             self.assertEqual(sorted(p.name for p in (t / "out").iterdir()), ["01_inhoud.patch"])
 
 
-def _repo_input() -> str | None:
-    """SV_REPO, of input.sv twee mappen hoger (scripts/sv1657_xml2json/ in de repo)."""
-    if os.environ.get("SV_REPO"):
-        return os.environ["SV_REPO"]
-    guess = HERE.parent.parent / "input.sv"
+def _repo_dir(env: str, name: str) -> str | None:
+    """Pad uit de omgevingsvariabele, of de map twee mappen hoger (scripts/sv1657_xml2json/ in de repo)."""
+    if os.environ.get(env):
+        return os.environ[env]
+    guess = HERE.parent.parent / name
     return str(guess) if guess.is_dir() else None
 
 
-@unittest.skipUnless(os.environ.get("SV_XML") and _repo_input(), "SV_XML niet gezet of input.sv niet gevonden")
+def _repo_input() -> str | None:
+    return _repo_dir("SV_REPO", "input.sv")
+
+
+def _grondtekst() -> str | None:
+    return _repo_dir("SV_GRONDTEKST", "input.grondtekst") or _repo_input()
+
+
+@unittest.skipUnless(os.environ.get("SV_XML") and _repo_input() and _grondtekst(),
+                     "SV_XML niet gezet, of input.sv/input.grondtekst niet gevonden")
 class IntegrationTest(unittest.TestCase):
     """Volledige conversie tegen input.sv: alle bestanden, geen tekst die alleen in input.sv staat,
     en na de drie patches op een kopie geen enkel verschil meer."""
@@ -208,7 +218,7 @@ class IntegrationTest(unittest.TestCase):
             t = Path(t)
             out, rep = t / "out", t / "r.md"
             subprocess.run([sys.executable, str(HERE / "sv_xml2json.py"), os.environ["SV_XML"], str(out),
-                            "--source-dir", repo_in,
+                            "--source-dir", _grondtekst(),
                             "--corrections", str(HERE / "corrections.json"),
                             "--source-extra", str(HERE / "source_text_extra.json")], check=True, capture_output=True)
             self.assertEqual(len(list(out.glob("*/*.json"))), 1189)
@@ -227,6 +237,17 @@ class IntegrationTest(unittest.TestCase):
             for patch in sorted((t / "p").glob("*.patch")):
                 subprocess.run(["git", "apply", str(patch)], cwd=copy, check=True)
             subprocess.run([sys.executable, str(HERE / "compare.py"), str(out), str(copy / "input.sv"), str(rep)],
+                           check=True, capture_output=True)
+            self.assertIn("verschillende velden: 0 (geen)", rep.read_text(encoding="utf-8"))
+
+    @unittest.skipUnless((HERE.parent.parent / "input.grondtekst").is_dir(), "input.grondtekst niet gevonden")
+    def test_bouw_input_sv_reproduces_local_copy(self):
+        with tempfile.TemporaryDirectory() as t:
+            dest = Path(t) / "input.sv"
+            subprocess.run([sys.executable, str(HERE / "bouw_input_sv.py"), "--xml", os.environ["SV_XML"],
+                            "--doel", str(dest)], check=True, capture_output=True)
+            rep = Path(t) / "r.md"
+            subprocess.run([sys.executable, str(HERE / "compare.py"), str(dest), _repo_input(), str(rep)],
                            check=True, capture_output=True)
             self.assertIn("verschillende velden: 0 (geen)", rep.read_text(encoding="utf-8"))
 
