@@ -15,6 +15,10 @@ taalmodellen gedaan, langs een streng gecontroleerd proces.
 > 📄 **Begin hier:** [Achtergrondinformatie (PDF)](achtergrondartikel/Achtergrondinformatie.pdf)
 > — een leesstuk over het waarom, de methode en de uitgangspunten.
 
+> 🗂️ **Brontekst:** de 1657-tekst in `input.sv/` komt uit de XML van
+> DBNL. Hoe je die XML zelf downloadt en omzet, en waarom, staat in
+> [scripts/sv1657_xml2json/README.md](scripts/sv1657_xml2json/README.md).
+
 <p align="center">
   <img src="parallelbijbel/LUK_voorbeeld.png" alt="Voorbeeldpagina van de parallelbijbel Lucas" width="520">
   <br>
