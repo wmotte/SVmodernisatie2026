@@ -20,6 +20,7 @@ taalmodellen gedaan, langs een streng gecontroleerd proces.
 > `python3 scripts/sv1657_xml2json/bouw_input_sv.py`; de Griekse en
 > Hebreeuwse grondtekst staat in `input.grondtekst/`. Hoe en waarom staat in
 > [scripts/sv1657_xml2json/README.md](scripts/sv1657_xml2json/README.md).
+> Van wie de digitale tekst komt, staat onder [Bronvermelding](#bronvermelding).
 
 <p align="center">
   <img src="parallelbijbel/LUK_voorbeeld.png" alt="Voorbeeldpagina van de parallelbijbel Lucas" width="520">
@@ -279,6 +280,47 @@ Verdere detaildocumentatie:
 
 ---
 
+## Bronvermelding
+
+De 1657-tekst waarmee dit project werkt, komt uit de digitale editie
+van de Statenvertaling 1657. Vrijwilligers van de Stichting
+Vrijwilligersnetwerk Nederlandse Taal (SVNT) maakten die editie, onder
+redactie van Nicoline van der Sijs en Hans Beelen.
+
+- **Druk:** *Biblia, dat is: De gantsche H. Schrifture, vervattende
+  alle de canonijcke Boecken des Ouden en des Nieuwen Testaments.*
+  Amsterdam: Weduwe Paulus Aertsz. van Ravesteyn, 1657. Dit is de
+  tweede druk; de eerste verscheen in 1637.
+- **Digitale editie:** N. van der Sijs en H. Beelen (red.), *Digitale
+  uitgave van de Statenvertaling, Amsterdam 1657*. Den Haag: DANS/DBNL,
+  2012. Gearchiveerd bij DANS:
+  [doi:10.17026/DANS-Z7T-6PF7](https://doi.org/10.17026/DANS-Z7T-6PF7).
+- **Gebruikte XML:** DBNL,
+  [`_sta001stat02_01`](https://www.dbnl.org/tekst/_sta001stat02_01/),
+  in de versie van 21 januari 2025
+  ([Wayback Machine](https://web.archive.org/web/20250121162704/https://www.dbnl.org/tekst/_sta001stat02_01/)).
+  Geraadpleegd via DBNL (KB, nationale bibliotheek).
+- **Gebruikt exemplaar:** de facsimile-editie van De Banier (Utrecht,
+  1972), eigen exemplaar van de SVNT. De platen zijn aangevuld uit een
+  exemplaar van de Koninklijke Bibliotheek (KW ZZ 1983/00006).
+- **Voorganger:** de vrijwilligers legden de digitale editie van de
+  Statenvertaling 1637 (Bijbeldigitaliseringsproject, INL, 2008) naast
+  het facsimile van 1657 en brachten de tekst daarmee in
+  overeenstemming. Voor die 1637-editie diende het exemplaar van het
+  Nederlands Bijbelgenootschap (nu Nederlands-Vlaams Bijbelgenootschap)
+  als legger; de scans staan op
+  [bijbelsdigitaal.nl](https://www.bijbelsdigitaal.nl/).
+
+Dit project neemt alleen de bijbeltekst met kanttekeningen en
+verwijzingen over. De inleidingen, de verantwoording en de lijst met
+medewerkers van de digitale editie staan er niet in. Waar de tekst in
+`input.sv/` afwijkt van de DBNL-XML, is dat vastgelegd in
+[scripts/sv1657_xml2json](scripts/sv1657_xml2json/README.md): de
+correcties in `corrections.json`, de opmaakreparaties van het script
+en een verschilrapport tussen conversie en repo.
+
+---
+
 ## Licentie
 
 Dit project kent een **dubbele licentie** — code en tekst vallen onder
@@ -302,7 +344,8 @@ niet in git; je bouwt hem lokaal op. Toen dit project
 begon, stond die uitgave daar als ‘Auteursrechtvrij’. Inmiddels
 vermeldt DBNL haar als ‘Auteursrechtelijk beschermd’, met in de titel
 het jaar 1972 van de facsimile-uitgave waarop de digitale tekst
-gebaseerd is. Wie de brontekst wil hergebruiken, kijkt daarom eerst
+gebaseerd is; de digitale editie zelf verscheen in 2012 (zie
+[Bronvermelding](#bronvermelding)). Wie de brontekst wil hergebruiken, kijkt daarom eerst
 naar de voorwaarden van DBNL. Met de scripts in
 [scripts/sv1657_xml2json](scripts/sv1657_xml2json/README.md) download
 je de XML zelf bij DBNL en zet je hem om naar hetzelfde formaat. In de
