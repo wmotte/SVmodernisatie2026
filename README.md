@@ -15,12 +15,18 @@ taalmodellen gedaan, langs een streng gecontroleerd proces.
 > 📄 **Begin hier:** [Achtergrondinformatie (PDF)](achtergrondartikel/Achtergrondinformatie.pdf)
 > — een leesstuk over het waarom, de methode en de uitgangspunten.
 
-> 🗂️ **Brontekst:** de 1657-tekst staat niet in deze repo. Je bouwt
-> `input.sv/` lokaal op uit de XML van DBNL met
+> 🗂️ **Brontekst:** de invoermap `input.sv/` met de 1657-tekst staat niet
+> in deze repo. Je bouwt hem lokaal op uit de XML van DBNL met
 > `python3 scripts/sv1657_xml2json/bouw_input_sv.py`; de Griekse en
 > Hebreeuwse grondtekst staat in `input.grondtekst/`. Hoe en waarom staat in
 > [scripts/sv1657_xml2json/README.md](scripts/sv1657_xml2json/README.md).
 > Van wie de digitale tekst komt, staat onder [Bronvermelding](#bronvermelding).
+>
+> ⚠️ **Let op:** naast de modernisatie staat de 1657-tekst wél in deze repo,
+> in de parallelbijbel en in `output/`. Die tekst is hier opgenomen voor
+> wetenschappelijk onderzoek. **Publicatie ervan elders kan alleen met
+> voorafgaande toestemming van het Nederlands-Vlaams Bijbelgenootschap
+> (NBG).** Zie [Voorwaarden voor de 1657-tekst](#voorwaarden-voor-de-1657-tekst).
 
 <p align="center">
   <img src="parallelbijbel/LUK_voorbeeld.png" alt="Voorbeeldpagina van de parallelbijbel Lucas" width="520">
@@ -317,7 +323,31 @@ medewerkers van de digitale editie staan er niet in. Waar de tekst in
 `input.sv/` afwijkt van de DBNL-XML, is dat vastgelegd in
 [scripts/sv1657_xml2json](scripts/sv1657_xml2json/README.md): de
 correcties in `corrections.json`, de opmaakreparaties van het script
-en een verschilrapport tussen conversie en repo.
+en een verschilrapport tussen conversie en repo. De fouten die we in de
+XML zelf vonden, staan in
+[`fouten_dbnl_xml_sv1657.txt`](scripts/sv1657_xml2json/fouten_dbnl_xml_sv1657.txt).
+
+### Voorwaarden voor de 1657-tekst
+
+De 1657-tekst in deze repository is de transcriptie van de SVNT die
+hierboven staat beschreven. Ze komt voor naast de modernisatie: in de
+linkerkolom van de parallelbijbel (`parallelbijbel/`,
+`parallelbijbel-nt/NT.pdf`), in het veld `original` van de bestanden in
+`output/` en in de vergelijkingsviewer en -bestanden in `docs/`.
+
+- De tekst staat hier **voor wetenschappelijk onderzoek**. De redactie
+  van de digitale editie heeft laten weten dat de transcriptie daarvoor
+  beschikbaar is.
+- Volgens een afspraak tussen de SVNT en het **Nederlands-Vlaams
+  Bijbelgenootschap (NBG)** is het NBG de enige partij die deze tekst voor
+  een algemeen publiek uitgeeft.
+- **Wil je de 1657-tekst uit deze repository elders publiceren, dan heb je
+  daarvoor vooraf toestemming van het NBG nodig.** Dat geldt voor de tekst
+  in elke vorm: als pdf, als data, als website of overgenomen in een
+  andere uitgave. Het geldt ook voor een `input.sv/` die je zelf opbouwt.
+- De licenties van dit project (MIT en CC BY-SA 4.0) gelden niet voor de
+  1657-tekst, ook niet waar die in hetzelfde bestand staat als de
+  modernisatie.
 
 ---
 
@@ -329,13 +359,13 @@ verschillende voorwaarden.
 | Onderdeel | Wat | Licentie |
 | --- | --- | --- |
 | **Code** | Scripts, skills, viewer-code, build- en validatietooling | [MIT](LICENSE) |
-| **Content** | De gemoderniseerde tekst en redactionele toevoegingen (`output/`, `parallelbijbel/`, viewer-data) | [CC BY-SA 4.0](LICENSE-CONTENT) |
-| **Brontekst** | De digitale tekst van de Statenvertaling 1657, af te leiden uit de XML van DBNL; niet in deze repo | Valt niet onder de licenties van dit project; zie hieronder |
+| **Content** | De gemoderniseerde tekst en redactionele toevoegingen (`output/`, `parallelbijbel/`, viewer-data), zonder de 1657-tekst die daar naast de modernisatie staat | [CC BY-SA 4.0](LICENSE-CONTENT) |
+| **Brontekst** | De digitale tekst van de Statenvertaling 1657 (transcriptie van de SVNT): lokaal op te bouwen als `input.sv/`, en in de repo opgenomen naast de modernisatie | Valt niet onder de licenties van dit project; publicatie elders alleen met toestemming van het NBG (zie [Voorwaarden](#voorwaarden-voor-de-1657-tekst)) |
 
 De gemoderniseerde tekst mag worden gedeeld en bewerkt (ook
 commercieel), mits met **naamsvermelding** en onder **dezelfde
 licentie**. De CC-licentie geldt alleen voor de modernisatie en de
-redactionele toevoegingen, niet voor de Statenvertaling zelf.
+redactionele toevoegingen, niet voor de 1657-tekst.
 
 De invoer in `input.sv/` is een gecorrigeerde omzetting van de
 XML-uitgave van de Statenvertaling 1657 bij de
@@ -345,11 +375,13 @@ begon, stond die uitgave daar als ‘Auteursrechtvrij’. Inmiddels
 vermeldt DBNL haar als ‘Auteursrechtelijk beschermd’, met in de titel
 het jaar 1972 van de facsimile-uitgave waarop de digitale tekst
 gebaseerd is; de digitale editie zelf verscheen in 2012 (zie
-[Bronvermelding](#bronvermelding)). Wie de brontekst wil hergebruiken, kijkt daarom eerst
-naar de voorwaarden van DBNL. Met de scripts in
+[Bronvermelding](#bronvermelding)). Voor hergebruik van de 1657-tekst
+gelden de [voorwaarden](#voorwaarden-voor-de-1657-tekst) hierboven:
+wetenschappelijk onderzoek, en publicatie elders alleen met toestemming
+van het NBG. Met de scripts in
 [scripts/sv1657_xml2json](scripts/sv1657_xml2json/README.md) download
-je de XML zelf bij DBNL en zet je hem om naar hetzelfde formaat. In de
-repo staat alleen de Griekse en Hebreeuwse grondtekst
+je de XML zelf bij DBNL en zet je hem om naar hetzelfde formaat. Als
+invoer staat in de repo alleen de Griekse en Hebreeuwse grondtekst
 (`input.grondtekst/`).
 
 Copyright © 2026 Wim Otte.

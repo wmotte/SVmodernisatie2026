@@ -18,6 +18,14 @@
 \end{center}
 \vfill
 \begin{center}
+  \parbox{0.82\textwidth}{\centering\scriptsize
+    Linkerkolom: Statenvertaling 1657 (tweede druk) in de digitale editie van de
+    Stichting Vrijwilligersnetwerk Nederlandse Taal, red.\ N.~van der Sijs en
+    H.~Beelen (DANS/DBNL, 2012). Deze tekst is hier opgenomen voor wetenschappelijk
+    onderzoek. Publicatie ervan elders kan alleen met voorafgaande toestemming van
+    het Nederlands-Vlaams Bijbelgenootschap (NBG).\\[1.5mm]
+    Rechterkolom: modernisatie, CC BY-SA 4.0.
+    {\urlstyle{same}\url{https://github.com/wmotte/SVmodernisatie2026}}}\\[6mm]
   {\footnotesize SVmodernisatie2026 – \today}
 \end{center}
 \clearpage

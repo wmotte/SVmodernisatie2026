@@ -10,7 +10,7 @@ Toen SVmodernisatie2026 begon, stond de Statenvertaling 1657 op DBNL als ‘Aute
 
 Op basis daarvan ging de tekst rechtstreeks in de repo. Inmiddels staat dezelfde pagina als ‘Auteursrechtelijk beschermd’, met in de titel ‘(Statenvertaling 1657)(1972)’. Dat jaartal wijst naar de facsimile-uitgave van 1972, waarnaar DBNL de tekst heeft gemaakt. De wijziging viel ergens na januari 2025, vermoedelijk medio 2026: het logboek van het bestand noemt een aanpassing op 29 juli 2026.
 
-Daarom staat `input.sv/` niet meer in git. De repo bevat alleen de Griekse en Hebreeuwse grondtekst (`input.grondtekst/`); de 1657-tekst bouwt iedereen zelf op uit de XML van DBNL, met dezelfde post hoc correcties. Daarnaast documenteert het hoe de repo-tekst van de XML afwijkt. De XML bevat namelijk opmaakresten en inhoudelijke fouten; de tekst in de repo is dus een gecorrigeerde versie.
+De invoermap `input.sv/` zit niet in de repo: je bouwt hem zelf op uit de XML van DBNL (zie hieronder). De Griekse en Hebreeuwse grondtekst staat wel in de repo, in `input.grondtekst/`. Omdat de XML opmaakresten en inhoudelijke fouten bevat, past het script dezelfde correcties toe als waarmee het project werkt, en legt het vast waar de tekst van de XML afwijkt.
 
 **21 januari 2025** (Wayback Machine, [snapshot](https://web.archive.org/web/20250121162704/https://www.dbnl.org/tekst/_sta001stat02_01/)): achter de titel ‘(1657)’, het doorgestreepte ©-teken en ‘Auteursrechtvrij’.
 
@@ -100,6 +100,12 @@ Per hoofdstuk de sleutels `book`, `chapter`, `introduction` en `verses` (`verse_
 - Jesaja 15:4 zit als alinea ‘4 …’ in vers 3 en wordt afgesplitst.
 - Noten met een onregelmatig nummer, zoals `n="24[25]"`, blijven kanttekeningen.
 - De Hebreeuwse letterkoppen van Psalm 119 (ALEPH., BETH., …) vallen weg.
+
+Een volledige lijst van fouten in de XML zelf, met vindplaatsen in de versie van januari 2025 en in de huidige versie van DBNL, staat in [`fouten_dbnl_xml_sv1657.txt`](fouten_dbnl_xml_sv1657.txt). Daarin staan ook fouten die dit script nog niet opvangt: Deut. 30:8, 2 Kon. 15:9, Psalm 100, Jes. 40:29, Jer. 2:22, Ezech. 40:40 en 46:9 ontbreken in `input.sv` of staan er onder een verkeerd nummer, en Gen. 43:8, 44:5 en 47:9 houden een foliomarkering in de tekst. Het Nieuwe Testament heeft geen last van deze nummeringsfouten. Verder noemt het bestand 38 verwijzingen naar een hoofdstuk of vers dat niet bestaat, zoals Psalm 43:11 bij Luk. 1:53 (Psalm 43 heeft vijf verzen). Die fouten zitten vermoedelijk al in de druk van 1657; negen ervan staan in het Nieuwe Testament.
+
+## Voorwaarden
+
+De tekst die je met deze scripts opbouwt, is de transcriptie van de Stichting Vrijwilligersnetwerk Nederlandse Taal. Ze is beschikbaar voor wetenschappelijk onderzoek; publicatie ervan elders kan alleen met voorafgaande toestemming van het Nederlands-Vlaams Bijbelgenootschap (NBG). Zie de [voorwaarden in de hoofd-README](../../README.md#voorwaarden-voor-de-1657-tekst).
 
 ## Correcties (`corrections.json`)
 

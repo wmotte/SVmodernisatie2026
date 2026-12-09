@@ -11,6 +11,14 @@ beginnend) gevolgd door de hoofdstukken. Twee kolommen per opening — links
 de Statenvertaling 1657 met kanttekeningen, rechts de gemoderniseerde versie
 met kanttekeningen, gepaarde voetnootblokken onderaan. Trimsize 170 × 249 mm.
 
+> **Linkerkolom (1657-tekst):** digitale editie van de Stichting
+> Vrijwilligersnetwerk Nederlandse Taal, red. N. van der Sijs en H. Beelen
+> (DANS/DBNL, 2012). Opgenomen voor wetenschappelijk onderzoek; publicatie
+> van deze tekst elders kan alleen met voorafgaande toestemming van het
+> Nederlands-Vlaams Bijbelgenootschap (NBG). De titelpagina van elke pdf
+> vermeldt dit ook. Zie de
+> [voorwaarden in de hoofd-README](../README.md#voorwaarden-voor-de-1657-tekst).
+
 De lopende kop wisselt automatisch per boek (`\bookname`) en per hoofdstuk
 (`\hoofdstuknr`).
 

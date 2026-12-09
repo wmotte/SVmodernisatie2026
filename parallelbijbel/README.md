@@ -5,6 +5,14 @@ High-quality parallel-bible PDFs generated from the project's
 left the Statenvertaling 1657 with kanttekeningen, right the modernized
 version with kanttekeningen. Paired page-bottom note blocks. Trimsize 170 × 249 mm.
 
+> **Linkerkolom (1657-tekst):** digitale editie van de Stichting
+> Vrijwilligersnetwerk Nederlandse Taal, red. N. van der Sijs en H. Beelen
+> (DANS/DBNL, 2012). Opgenomen voor wetenschappelijk onderzoek; publicatie
+> van deze tekst elders kan alleen met voorafgaande toestemming van het
+> Nederlands-Vlaams Bijbelgenootschap (NBG). De titelpagina van elke pdf
+> vermeldt dit ook. Zie de
+> [voorwaarden in de hoofd-README](../README.md#voorwaarden-voor-de-1657-tekst).
+
 ## Beschikbare boek-PDFs
 
 Op volgorde van de NT-canon. `build/<BOEK>.pdf` is de volledige uitgave,

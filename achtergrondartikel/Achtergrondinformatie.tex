@@ -1,0 +1,113 @@
+% Achtergrondinformatie bij SVmodernisatie2026.
+% Bouwen: lualatex Achtergrondinformatie.tex (lettertype Brill moet geïnstalleerd zijn).
+% Oorspronkelijk opgemaakt in Word (Achtergrond_V6.docx, 8 juni 2026);
+% op 9 december 2026 overgezet naar LaTeX, bijgewerkt over de status van de 1657-tekst en redactioneel herzien.
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Brill}
+\usepackage[dutch]{babel}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\raggedright
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\thefootnote}{\arabic{footnote}}
+
+\hypersetup{pdftitle={Achtergrondinformatie},pdfauthor={Wim Otte}}
+
+\newcommand{\kop}[1]{\par\vspace{4pt}{\bfseries #1}\par\vspace{-4pt}}
+\newcommand{\e}{\textsuperscript{e}}
+
+\begin{document}
+
+{\fontsize{20}{24}\selectfont\bfseries Achtergrondinformatie}\par
+\vspace{-2pt}
+
+Wim Otte, 8 juni 2026 (bijgewerkt 9 december 2026)
+
+
+\kop{Wat is de probleemstelling?}
+
+De cognitieve kracht van generatieve taalmodellen groeit snel, maar één zwakte is inherent: ze kunnen nieuwe informatie niet flexibel vasthouden en hergebruiken. Na een herstart is alles uit eerdere sessies vergeten. Daardoor zijn taalmodellen minder geschikt voor taken waarvan de cognitieve ‘horizon’ verder reikt dan één sessie. Een groter \textit{context window}, het actieve geheugen binnen één sessie, lost dat niet afdoende op: hoe meer je in één sessie stopt, hoe moeilijker het model signaal van ruis onderscheidt.
+
+Voor zeer grote taken, die honderden tot duizenden sessies vergen, moet de remedie tegen dit vergeten voorlopig gezocht worden in het steigerwerk: de code rond het model. Heeft het model zelf geen geheugen, dan moet code dat geheugen verzorgen. Inzichten die gaandeweg ontstaan, worden dan buiten het model opgeslagen en in het steigerwerk verwerkt.
+
+Vorm en inhoud van dat steigerwerk hangen af van de taak. Of deze remedie de hardnekkige, ingebakken vergeetachtigheid van taalmodellen werkelijk kan tegengaan, is bovendien de vraag. Evenmin is duidelijk hoe goed het steigerwerk gaandeweg kan meegroeien, en of dat groeiproces zich laat automatiseren zodra het eenmaal op gang is.
+
+
+\kop{Wat is het doel?}
+
+Dit project onderzoekt, in één domein met één zware cognitieve taak:
+
+\begin{enumerate}[label=\arabic*.,leftmargin=36pt,itemsep=4pt,topsep=0pt]
+  \item in hoeverre de vergeetachtigheid van een generatief taalmodel voor algemeen gebruik (\textit{general purpose}) met steigerwerk tegengegaan kan worden;
+  \item in hoeverre dit steigerwerk zich tijdens de taak zelfstandig ontwikkelt;
+  \item en wat er aan menselijke inzet nodig is om de uitvoering van deze taak te begeleiden.
+\end{enumerate}
+Het gekozen domein is het moderniseren van verouderd Nederlands naar hedendaagse taal. Dat is zelf een onderdeel van het bredere domein van tekstvertaling.
+
+De specifieke cognitieve taak is het moderniseren van het Nieuwe Testament in de gedigitaliseerde tweede druk van de Statenvertaling (SV) uit 1657.
+
+
+\kop{Waarom is gekozen voor dit domein en deze tekst?}
+
+i) Wie een taak wil evalueren, heeft een goudstandaard nodig: je toetst de output van een taalmodel idealiter aan een onomstreden referentie. In de wiskunde is zo’n referentie makkelijker te vinden dan in de tekstvertaling, maar ook voor tekstvertaling bestaat referentiedata. De geschiedenis van het Nederlands is grondig in kaart gebracht, en de ontwikkeling van de Statenvertaling extra goed, omdat die een bijzonder invloedrijk historisch artefact is. Tot vandaag wordt de Statenvertaling actief gebruikt in de liturgie, en mede daarom is ze meermaals ‘bij de tijd’ gebracht door herzieningen en renovatie-initiatieven.
+
+ii) Het moderniseren van het Nieuwe Testament van de Statenvertaling is, alleen al door de omvang, cognitief zeer veeleisend. Het Nieuwe Testament in de tweede druk van de SV telt 183.116 woorden hoofdtekst, 364.582 woorden in de kanttekeningen, 37.037 woorden in introducties en epilogen, en 10.084 tekstverwijzingen. Zonder geheugen is het bijzonder lastig om consistent te blijven, voor mens én taalmodel. Tegelijk mag er nergens een hallucinatie of onjuistheid binnensluipen: niet in de hoofdtekst, niet in de kanttekeningen, niet in de tekstverwijzingen. Generatieve modellen worden vooral voor creatieve output ingezet, maar hier is creativiteit juist een zwakte, want het doel is een bestaande tekst te moderniseren. Eigennamen moeten binnen elk bijbelboek consequent zijn, en de afkortingen van bijbelboeken overal gelijk.
+
+iii) Van de tweede druk van de SV, uit 1657, bestaat een hoogwaardige digitale versie. Daar ging een digitale versie van de eerste druk aan vooraf: in 2007 digitaliseerden vrijwilligers de eerste druk uit 1637, onder leiding van drs. Hans Beelen (Oldenburg, D) en dr. Nicoline van der Sijs (Utrecht, NL). Die vrijwilligers verenigden zich later in de Stichting Vrijwilligersnetwerk Nederlandse Taal. Hun digitale editie verscheen bij de DBNL en het Nederlands Bijbelgenootschap. Omdat die eerste druk veel zet- en drukfouten bevatte, kwam in 1655 een officiële correctielijst uit. Twee jaar later, in 1657, bracht de weduwe Van Ravensteijn een volledig herziene druk uit die deze fouten herstelde en zelfs meer verbeteringen bevatte dan de eerdere lijst. Volgens Isaac le Long (1764) gold deze tweede druk uit 1657 dan ook als de allerbeste. Ook van deze druk maakten de vrijwilligers van de stichting een digitale editie, onder redactie van Van der Sijs en Beelen (DANS/DBNL, 2012); die is ook in XML-formaat te krijgen.\footnote{\url{https://www.dbnl.org/tekst/_sta001stat02_01/_sta001stat02_01_0001.php}} Deze transcriptie is beschikbaar voor wetenschappelijk onderzoek zoals dit project.
+
+
+\kop{Wat is de onderliggende ideologie?}
+
+Een brede toegang tot belangrijke historische informatie is een goed op zich. Teksten die de Nederlandse taal en identiteit hebben gevormd, moeten toegankelijk en begrijpelijk blijven voor nieuwe generaties: als leesbare tekst, niet louter als museumstuk. Dit project draagt daaraan bij met een gereedschap dat die toegang herhaalbaar maakt en ook op andere teksten toepasbaar is.
+
+Minstens zo belangrijk als een open resultaat is een open wordingsproces. Naast de gemoderniseerde tekst is daarom ook het steigerwerk openbaar: de software, de scripts voor de conversie van de brontekst en de honderden aanpassingen, mutaties en retro-fixes uit het ‘groeiproces’ na het eerste bijbelboek. Die zichtbaarheid van keuzes, omwegen en correcties maakt het werk navolgbaar en toetsbaar, en laat anderen erop voortbouwen. Juist bijbelvertaalwerk is gebaat bij open software, om collectief en controleerbaar te kunnen werken.
+
+Daarom staan zowel het steigerwerk als de gemoderniseerde tekst volledig online, onder de permissieve MIT- en Creative Commons-licenties. Die keuze vormt de kern van de aanpak: hergebruik, hervertaling en kritiek zijn uitdrukkelijk toegestaan. De 1657-tekst zelf valt niet onder deze licenties; de voorwaarden daarvoor staan in de README van de repository.
+
+
+\kop{Welke methode is gebruikt?}
+
+Voor de modernisatie en de code is een beknopte beschrijving opgesteld. Modernisatie betekent in dit project: de archaïsche schil van de Statenvertaling 1657 (tweede druk) wegnemen, zodat een lezer uit de eenentwintigste eeuw de tekst kan lezen. De identiteit van de Statenvertaling blijft daarbij onaangetast: haar formele equivalentie, concordantie, kanttekeningen, typografische conventies en hoofdletterdiscipline.\footnote{\url{https://github.com/wmotte/SVmodernisatie2026/blob/main/MODERNISATIE.md}}
+
+Wel maakt de zeventiende-eeuwse spelling plaats voor hedendaagse spelling volgens de Woordenlijst Nederlandse Taal (het Groene Boekje). Woorden die in modern Nederlands niet meer functioneren of een wezenlijk andere betekenis hebben gekregen, krijgen hun dichtstbijzijnde hedendaagse equivalent. En constructies die in 1657 idiomatisch waren maar nu onleesbaar zijn, ontvouwen we tot een moderne bijzin. Dat geldt vooral voor het Griekse participium dat de Statenvertalers letterlijk overnamen (\textit{gegaan zijnde, gehoord hebbende, zijnde …}).
+
+Het steigerwerk is een agentic opzet, waarin het taalmodel als agent zelfstandig stappen uitvoert. Die opzet werkt met elk generatief taalmodel naar keuze. De modernisatie verloopt hiërarchisch: eerst per set van 3 verzen, dan per hoofdstuk, dan per bijbelboek. Elke batch van drie verzen krijgt een nieuwe subagent die met een lege context begint. Zo kan het werk niet geleidelijk afdrijven onder invloed van wat eerder in de context stond (\textit{drift}). Op elk niveau worden geheugen, procesbesluiten en kwaliteitscontroles bijgewerkt: de vers-database wordt gesynchroniseerd en reviewbesluiten worden doorzoekbaar gemaakt. Validators en linters, programma’s die de uitvoer op fouten controleren, draaien automatisch. De semantische review legt de eigen modernisatie naast SV1657, het Grieks en de Herziene Statenvertaling (HSV), die als spiegel dient. Tijdens het werk mag het taalmodel de code van het steigerwerk herschrijven en het geheugen bijwerken en corrigeren. Na elk bijbelboek volgt een paralleleditie, met links de oorspronkelijke tekst met kanttekeningen en rechts de gemoderniseerde versie. Die is beschikbaar als PDF en als data voor de online viewer.
+
+Er zijn ook vergelijkingsoverzichten met bestaande gemoderniseerde varianten. De HSV is bij alle boeken onderdeel van de kwaliteitslus. Voor Lucas is ook de tekst van het initiatief SV2027 beschikbaar; die wordt bewaard om achteraf mee te vergelijken. Deze parallellen zijn niet normatief, maar dienen als spiegel: ze leggen drempel-archaïsmen, semantische missers en zelfs bronfouten bloot. Zo bracht de vergelijking bij Lucas 1:53 een fout in een bronverwijzing van SV1657 aan het licht: daar stond Ps.~43:11, terwijl Psalm 43 geen elf verzen telt. Conform de HSV is dit in een aparte laag met broncorrecties gecorrigeerd naar Ps.~34:11. Zo blijft de oorspronkelijke invoer intact, terwijl een bekende bronfout niet in de vergelijking met de HSV terechtkomt.
+
+
+\kop{Hoe is de methode gebruikt?}
+
+Er is gewerkt met de commandline-interface Claude Code en het taalmodel Claude Opus 4.7 van Anthropic (\textit{context window} van 1 miljoen tokens), via een persoonlijk abonnement (Max 5x, \$100/maand). Alle communicatie verliep in het Nederlands. Een paar keer per dag ging er één opdracht naar het model, “moderniseer het volgende hoofdstuk”, en die volstond: alle noodzakelijke stappen werden daarna volledig automatisch doorlopen. Lucas was het eerste bijbelboek. Na elk hoofdstuk werd de output handmatig bekeken en kreeg het model suggesties om het steigerwerk te verbeteren, bijvoorbeeld: “ik zie dat niet alle kanttekeningen met een punt worden afgesloten, kijk wat je daaraan kunt doen”. Markus was het tweede volledige bijbelboek; daarna was nog nauwelijks meta-feedback nodig. De menselijke rol verschoof van inhoudelijk bijsturen na elk hoofdstuk naar incidenteel toetsen of het steigerwerk de juiste foutklassen nog ving. Telkens werd de context daarna leeggemaakt, zodat het model bij de volgende opdracht volledig op het steigerwerk was aangewezen.
+
+
+\kop{Wat zijn de resultaten?}
+
+Op 8 juni 2026 is het Nieuwe Testament volledig afgerond. Er staan nu 260 hoofdstukbestanden in de output, die samen alle 27 nieuwtestamentische bijbelboeken omvatten: Mattheüs (28 hoofdstukken, 1.071 verzen), Markus (16 hoofdstukken, 678 verzen), Lucas (24 hoofdstukken, 1.151 verzen), Johannes (21 hoofdstukken, 880 verzen), Handelingen (28 hoofdstukken, 1.006 verzen), Romeinen (16 hoofdstukken, 434 verzen), 1 Korinthe (16 hoofdstukken, 437 verzen), 2 Korinthe (13 hoofdstukken, 256 verzen), Galaten (6 hoofdstukken, 149 verzen), Efeze (6 hoofdstukken, 155 verzen), Filippenzen (4 hoofdstukken, 104 verzen), Kolossenzen (4 hoofdstukken, 95 verzen), 1 Thessalonicenzen (5 hoofdstukken, 89 verzen), 2 Thessalonicenzen (3 hoofdstukken, 47 verzen), 1 Timotheüs (6 hoofdstukken, 113 verzen), 2 Timotheüs (4 hoofdstukken, 83 verzen), Titus (3 hoofdstukken, 46 verzen), Filemon (1 hoofdstuk, 25 verzen), Hebreeën (13 hoofdstukken, 303 verzen), Jakobus (5 hoofdstukken, 108 verzen), 1 Petrus (5 hoofdstukken, 105 verzen), 2 Petrus (3 hoofdstukken, 61 verzen), 1 Johannes (5 hoofdstukken, 105 verzen), 2 Johannes (1 hoofdstuk, 13 verzen), 3 Johannes (1 hoofdstuk, 15 verzen), Judas (1 hoofdstuk, 25 verzen) en Openbaring (22 hoofdstukken, 405 verzen). In totaal gaat het om 7.959 gemoderniseerde verzen. Met hoofdtekst, kanttekeningen, introducties en epilogen samen telt de gemoderniseerde tekst van het Nieuwe Testament circa 608.323 woorden; daarin zijn ook ruim 12.000 genormaliseerde tekstverwijzingen verwerkt.
+
+Dit werk is verzet in één aaneengesloten periode, van 9 mei tot en met 8 juni 2026: gemiddeld ruim 250 verzen per kalenderdag. Het laatste kwart van het corpus is in ongeveer een week afgewerkt. Doordat het taalmodel via een vast abonnement draaide, bleven de directe modelkosten in de orde van één à twee maandabonnementen. De feitelijke beperking lag niet bij de marginale kosten per vers, maar bij doorvoersnelheid, sessielimieten, wachttijd rond automatische checks en de menselijke eindcontrole.
+
+Bij deze eindstand past wel een redactioneel voorbehoud. De eerste moderniseringsfase is afgerond, maar voltooiing betekent hier niet dat elke redactionele keuze definitief is. Een gevoelig corpus van deze omvang vraagt om naloop: automatische debatten over boekparen, externe review, correctierondes, vergelijking met parallelvertalingen en eventuele aanscherping van regelbestanden.
+
+
+\kop{Hoe goed werkt het steigerwerk en het taalmodel?}
+
+Op meta-niveau bevestigt het project de uitgangsstelling: een taalmodel voor algemeen gebruik vergeet, en het steigerwerk is het duurzame geheugen dat die vergeetachtigheid compenseert. Dat steigerwerk is tijdens de taak fors meegegroeid. Aan het einde van de NT-fase omvat het ongeveer 12.000 regels aan Python-scripts, skills (instructiebestanden voor het taalmodel) en regelbestanden. Er zijn gespecialiseerde onderdelen voor moderniseren, valideren, bijbelverwijzingen, geheugen (memory), semantische review, adversariële review, meta-review en red-green-debat. De validator, linters en regeldata vormen daarbij geen losse hulpmiddelen, maar het operationele geheugen van de methode.
+
+De versiegeschiedenis laat zien dat dit groeiproces grotendeels zelfsturend is geweest. Aan het einde van deze fase bevat de repository meer dan 5.600 commits, en een substantieel deel daarvan raakt het steigerwerk, de regelbestanden, de reviewprotocollen of de kwaliteitslus zelf. Het model heeft zijn eigen gereedschap dus herhaaldelijk aangescherpt, mede gestuurd door menselijke aanwijzingen. Tegelijk laat het patroon van die fixes zien waar de grens ligt. Sommige foutklassen kwamen steeds terug: achtergebleven genitief-archaïsmen, ongewenste eerbiedshoofdletters, niet-ontvouwen participia, false friends en fouten in bronverwijzingen. Die lieten zich pas structureel oplossen door ze vast te leggen als harde regel, linter, broncorrectie of reviewprotocol, en niet door het model er telkens aan te herinneren. Het geheugen moet, met andere woorden, buiten het model liggen.
+
+De kwaliteitsbewaking heeft zich ontwikkeld tot een meerlagig controlesysteem. Naast validator, linters, semantische review, HSV-spiegel, geheugen en meta-review zijn er 259 adversariële reviewbestanden en een red-green-laag, waarin boekparen tegen elkaar worden uitgespeeld op de kwaliteit van de modernisatie en op concordantie. De red-green-notulen bevatten op dit moment 17 rondes. Deze laag vangt, samen met de bestaande checks, fouten die een mens bij een corpus van deze omvang makkelijk zou missen. De eindconclusie is daarom dat een vergeetachtig taalmodel met dit steigerwerk het volledige Nieuwe Testament daadwerkelijk consistent kan moderniseren. Hoewel het steigerwerk grotendeels zelfstandig kan meegroeien, blijft menselijke begeleiding nog onmisbaar voor principiële keuzes, arbitrage en eindverantwoordelijkheid.
+
+\end{document}

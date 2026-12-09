@@ -1,0 +1,503 @@
+Fouten en aandachtspunten in de DBNL-XML van de Statenvertaling 1657
+=====================================================================
+
+Bestand:  _sta001stat02_01.xml (DBNL, https://www.dbnl.org/tekst/_sta001stat02_01/)
+Project:  SVmodernisatie2026 (https://github.com/wmotte/SVmodernisatie2026)
+Datum:    9 december 2026
+
+
+Welke versies zijn bekeken
+--------------------------
+
+A. De XML zoals DBNL die op 21 januari 2025 aanbood (Wayback Machine).
+   SHA-256 5589d50f9e7afe359dec90cc58d8af06a12db2913e01095e2a455068ca7aad7f
+B. De huidige XML van dbnl.org, opgehaald op 9 december 2026 (gelijk aan
+   de versie van 7 december 2026).
+   SHA-256 fc0e88b23f37c9bdff8e1623cab8097930eaa76002181a25521f3455ff837e9e
+
+Deel 1 noemt wat in beide versies nog voorkomt. Deel 2 noemt wat in versie A
+mis was en in versie B al is opgelost; dat staat er alleen ter volledigheid.
+
+Vindplaatsen staan als bijbelplaats én als waarde van
+<interp type="primair" value="...">, zodat ze in de XML terug te vinden zijn.
+Bij de inhoudelijke punten (1.3) gaat het vermoedelijk om fouten in de druk
+van 1657; die zijn niet tegen het facsimile gecontroleerd.
+
+
+DEEL 1. NOG AANWEZIG IN DE HUIDIGE VERSIE
+=========================================
+
+1.1 Verzen met een verkeerde of ontbrekende code
+------------------------------------------------
+
+Door deze fouten valt bij automatische verwerking een vers weg, komt het
+twee keer voor of belandt het in het verkeerde hoofdstuk.
+
+ 1. Deuteronomium 30:8 (bibdeut030:07)
+    Vers 8 heeft geen eigen <div type="svvbijbelvers">. De tekst staat aan
+    het eind van vers 7, achter een leeg <hi rend="i"> en een tab:
+    "... die u vervolght hebben.<hi rend="i">\n</hi>8<TAB>Ghy dan sult u
+    bekeeren ..."
+
+ 2. 2 Koningen 15:9 (bib2kon015:06)
+    Vers 9 (‘Ende hy dede dat quaet was in de oogen des HEEREN ...’) heeft
+    code 015:06 en kop 6. Vers 6 komt daardoor twee keer voor en vers 9
+    ontbreekt.
+
+ 3. Psalm 100 en 101 (bibpsal100, bibpsal101)
+    Het blok bibpsal100 bevat alleen de titel ‘Psalm C.’ en de inleiding,
+    zonder verzen. De vijf verzen van Psalm 100 (‘EEn Lofpsalm. ...’) staan
+    in een apart blok met code bibpsal101 en lege kop. Psalm 101 komt
+    daardoor twee keer voor (5 + 8 verzen) en Psalm 100 heeft geen verzen.
+
+ 4. Jesaja 15:4 (bibjesa015:03)
+    Vers 4 heeft geen eigen div. Het staat als tweede <p> in vers 3, met het
+    versnummer als tekst: "<p>4 <note n="19" ...>".
+
+ 5. Jesaja 40:29 (bibjesa04029)
+    In de code ontbreekt de dubbele punt: bibjesa04029 in plaats van
+    bibjesa040:29.
+
+ 6. Jeremia 2:22 (bibjere002:222)
+    Code 002:222 in plaats van 002:22. De kop (22) klopt.
+
+ 7. Ezechiël 40:40 (bibezec040:39)
+    Vers 40 (‘Oock warender aen de zijde van buyten des opganghs ...’) heeft
+    code 040:39 en kop 39. Vers 39 komt twee keer voor, vers 40 ontbreekt.
+
+ 8. Ezechiël 46:9 (bibezec046:08)
+    Vers 9 (‘Maer als het volck des lants voor het aengesichte des HEEREN
+    komt ...’) heeft code 046:08 en kop 8. Vers 8 komt twee keer voor,
+    vers 9 ontbreekt.
+
+ 9. 1 Kronieken 12 (bib1kro013)
+    Het hoofdstukblok met ‘Het xij. Capittel.’ en de verzen bib1kro012:01
+    tot en met :40 heeft als hoofdstukcode bib1kro013. Er zijn daardoor twee
+    blokken met code bib1kro013 en geen met bib1kro012.
+
+
+1.2 Versnummer in de kop wijkt af van de code
+---------------------------------------------
+
+De code klopt, maar het nummer in <head> (dat DBNL als versnummer toont)
+niet:
+
+    Daniël 2:3       bibdani002:03     kop 2
+    Daniël 4:1       bibdani004:01     kop 30
+    Daniël 4:19      bibdani004:19     kop 2
+    Daniël 5:1       bibdani005:01     kop 2
+    Daniël 10:10     bibdani010:10     kop 2
+    Ezechiël 13:1    bibezec013:1      kop 13 (en de code mist de voorloopnul)
+    Ezechiël 27:22   bibezec027:22     kop 21
+    Ezechiël 39:5    bibezec039:05     kop 2
+
+
+1.3 Verwijzingen die inhoudelijk niet kunnen kloppen
+----------------------------------------------------
+
+Deze punten zitten vermoedelijk al in de druk van 1657; dan zijn het geen
+fouten van de transcriptie. Ze zijn niet tegen het facsimile gecontroleerd.
+Ze staan hier omdat wie de verwijzingen automatisch verwerkt, ze tegenkomt.
+
+Werkwijze. Alle noten in versie B zijn doorzocht: 9.753 kruisverwijzingen
+en 59.555 kanttekeningen, samen ruim 71.000 bijbelverwijzingen. Daarnaast
+zijn de 1.184 hoofdstukinleidingen bekeken. Elke verwijzing is getoetst aan
+het aantal hoofdstukken en verzen dat het boek in de XML zelf heeft (de
+telling van de SV, met psalmopschriften als vers 1). De 74 automatische
+kandidaten zijn daarna één voor één in hun context nagelezen. Verwijzingen
+naar apocriefe boeken tellen niet mee, en in de hoofdstukinleidingen bleek
+geen enkele verwijzing onmogelijk.
+
+Een fout die toevallig op een bestaand vers uitkomt, vindt deze methode
+niet. Bij 1.3.2 staan drie zulke gevallen die we langs een andere weg
+vonden; er zijn er vermoedelijk meer.
+
+Onder ‘Bedoeld’ staat een lezing alleen zonder voorbehoud als de cijfers
+omgedraaid, verdubbeld, weggevallen of tussen twee verwijzingen verwisseld
+zijn en de plaats inhoudelijk past.
+Anders staat er ‘onbekend’, eventueel met een voorzichtige suggestie.
+
+
+1.3.1 Verwijzing naar een hoofdstuk of vers dat niet bestaat (38)
+
+    Genesis 10:6 (bibgene010:06, kanttekening 23)
+      Staat er:     Ezec. 27. vers 10. ende 83.5.
+      Waarom:       Ezechiël heeft 48 hoofdstukken (‘ende 83.5’ hoort bij
+                    Ezec.)
+      Bedoeld:      Ezech. 38:5 (cijfers omgedraaid; noemt de ‘Puteërs’ uit
+                    de kanttekening)
+
+    Genesis 10:21 (bibgene010:21, kanttekening 73)
+      Staat er:     Num. 2424 {24.24.}
+      Waarom:       Numeri heeft 36 hoofdstukken
+      Bedoeld:      Num. 24:24 (punt weggevallen; DBNL heeft al ‘{24.24.}’
+                    toegevoegd; het vers noemt Heber)
+
+    Genesis 20:5 (bibgene020:05, kanttekening 13)
+      Staat er:     Psal. 24.4. ende 73.13. ende 87.72. ende 101.2.
+      Waarom:       Psalm 87 heeft 7 verzen (‘ende 87.72’ hoort bij Psal.)
+      Bedoeld:      Ps. 78:72 (cijfers omgedraaid; ‘na de oprechtigheyt
+                    sijnes herten’)
+
+    Genesis 33:19 (bibgene033:19, kanttekening 29)
+      Staat er:     Siet Ios. 25. vers 32.
+      Waarom:       Jozua heeft 24 hoofdstukken
+      Bedoeld:      onbekend (mogelijk Joz. 24:32: het stuk land bij Sichem,
+                    gekocht voor ‘hondert stucken gelts’)
+
+    Genesis 44:16 (bibgene044:16, kanttekening 19)
+      Staat er:     Psal. 15.6.
+      Waarom:       Psalm 15 heeft 5 verzen
+      Bedoeld:      Ps. 51:6, minst zeker van deze reeks (cijfers
+                    omgedraaid; ‘op dat ghy rechtveerdigh zijt in u
+                    spreken’)
+
+    Exodus 12:15 (bibexod012:15, kanttekening 37)
+      Staat er:     Siet Genes. cap. 17. vers 41.
+      Waarom:       Genesis 17 heeft 27 verzen
+      Bedoeld:      Gen. 17:14 (cijfers omgedraaid; ‘de selve ziele sal uyt
+                    hare volcken uytgheroeyt worden’, zoals Ex. 12:15)
+
+    Exodus 20:5 (bibexod020:05, kanttekening 10)
+      Staat er:     Ierem. 3.39, 20.
+      Waarom:       Jeremia 3 heeft 25 verzen
+      Bedoeld:      Jer. 3:9, 20 (cijfer 3 dubbel gezet; Jer. 3:9 ‘het
+                    geruchte harer hoererije’)
+
+    Exodus 26:31 (bibexod026:31, kruisverwijzing e)
+      Staat er:     Exod. 35.36.
+      Waarom:       Exodus 35 heeft 35 verzen
+      Bedoeld:      Ex. 36:35 (hoofdstuk en vers omgedraaid; parallel:
+                    ‘eenen voorhangh van hemelsblaeuw…’)
+
+    Deuteronomium 2:34 (bibdeut002:34, kanttekening 40)
+      Staat er:     Iesa. 6.17, 18, 21.
+      Waarom:       Jesaja 6 heeft 13 verzen
+      Bedoeld:      onbekend (mogelijk Joz. 6:17, 18, 21, ‘Iesa.’ voor
+                    ‘Iosu.’: de ban over Jericho)
+
+    Jozua 10:28 (bibjozu010:28, kanttekening 26)
+      Staat er:     Ios. 5.41.
+      Waarom:       Jozua 5 heeft 15 verzen
+      Bedoeld:      Joz. 15:41 (cijfer 1 weggevallen; daar staat Makkeda in
+                    Juda)
+
+    1 Kronieken 3:1 (bib1kro003:01, kanttekening 1)
+      Staat er:     Iosu. 13.56.
+      Waarom:       Jozua 13 heeft 33 verzen
+      Bedoeld:      onbekend (mogelijk Joz. 15:56: daar staat Izreël in
+                    Juda)
+
+    1 Kronieken 3:14 (bib1kro003:14, kruisverwijzing g)
+      Staat er:     2.Reg. 22.31, etc.
+      Waarom:       2 Koningen 22 heeft 20 verzen
+      Bedoeld:      onbekend
+
+    Ezra 7:22 (bibezra007:22, kanttekening 20)
+      Staat er:     Van een talent siet Exod. c. 5. op vers 39.
+      Waarom:       Exodus 5 heeft 24 verzen
+      Bedoeld:      Ex. 25:39 (cijfer 2 weggevallen; ‘Uyt een talent louter
+                    gouts’, met kanttekening over het talent)
+
+    Job 2:12 (bibjob_002:12, kanttekening 31)
+      Staat er:     Thren. 10.10.
+      Waarom:       Klaagliederen heeft 5 hoofdstukken
+      Bedoeld:      onbekend (mogelijk Klaagl. 2:10: op de aarde zitten,
+                    zwijgen, stof op het hoofd)
+
+    Psalm 27:1 (bibpsal027:01, kruisverwijzing a)
+      Staat er:     Iesa. 10.17. ende 16.19, 20.
+      Waarom:       Jesaja 16 heeft 14 verzen (‘ende 16.19, 20’ hoort bij
+                    Iesa.)
+      Bedoeld:      onbekend (mogelijk Jes. 60:19, 20: ‘de HEERE sal u wesen
+                    tot een eeuwigh licht’)
+
+    Psalm 41:10 (bibpsal041:10, kanttekening 20)
+      Staat er:     Ierem. 20. op vers 21.
+      Waarom:       Jeremia 20 heeft 18 verzen
+      Bedoeld:      onbekend (mogelijk Jer. 20:10: ‘alle mijne vrede-
+                    genooten’)
+
+    Psalm 119:130 (bibpsal119:130, kruisverwijzing m)
+      Staat er:     Psalm 19.19.
+      Waarom:       Psalm 19 heeft 15 verzen
+      Bedoeld:      onbekend (mogelijk Ps. 19:8: ‘den slechten wijsheyt
+                    gevende’)
+
+    Spreuken 11:10 (bibspre011:10, kanttekening 26)
+      Staat er:     Iesa. 4. vers 31.
+      Waarom:       Jesaja 4 heeft 6 verzen
+      Bedoeld:      Jes. 14:31 (cijfer 1 weggevallen; ‘schreeuwt ghy stadt’:
+                    stad voor haar inwoners)
+
+    Spreuken 12:5 (bibspre012:05, kanttekening 16)
+      Staat er:     Vergelijckt Numer. 57.11.
+      Waarom:       Numeri heeft 36 hoofdstukken
+      Bedoeld:      onbekend (mogelijk Num. 27:11: ‘tot eene insettinge des
+                    rechts’, met kanttekening)
+
+    Spreuken 20:4 (bibspre020:04, kanttekening 12)
+      Staat er:     Amos 3.17.
+      Waarom:       Amos 3 heeft 15 verzen
+      Bedoeld:      onbekend (mogelijk Amos 3:15: ‘het winterhuys met het
+                    somerhuys’)
+
+    Jesaja 15:1 (bibjesa015:01, kanttekening 4)
+      Staat er:     siet Ios. 16.14.
+      Waarom:       Jozua 16 heeft 10 verzen
+      Bedoeld:      onbekend (mogelijk Jes. 16:14, ‘Ios.’ voor ‘Ies.’;
+                    kanttekening 1 bij hetzelfde vers verwijst naar ‘Iesa.
+                    cap. 16. op vers 14’)
+
+    Jesaja 16:6 (bibjesa016:06, kruisverwijzing b)
+      Staat er:     Ier. 47.29, 30.
+      Waarom:       Jeremia 47 heeft 7 verzen
+      Bedoeld:      onbekend (mogelijk Jer. 48:29, 30: parallel over Moabs
+                    hovaardij)
+
+    Jesaja 16:8 (bibjesa016:08, kruisverwijzing d)
+      Staat er:     Ies. 48.32, 33.
+      Waarom:       Jesaja 48 heeft 22 verzen
+      Bedoeld:      onbekend (mogelijk Jer. 48:32, 33, ‘Ies.’ voor ‘Ier.’:
+                    parallel over de wijnstok van Sibma)
+
+    Jeremia 4:22 (bibjere004:22, kanttekening 60)
+      Staat er:     Vergel. Amos 3.20.
+      Waarom:       Amos 3 heeft 15 verzen
+      Bedoeld:      onbekend (mogelijk Amos 3:10: ‘sy en weten niet te doen
+                    dat recht is’)
+
+    Jeremia 37:1 (bibjere037:01, kanttekening 3)
+      Staat er:     Siet 1.Reg. 24. vers 17.
+      Waarom:       1 Koningen heeft 22 hoofdstukken
+      Bedoeld:      onbekend (mogelijk 2 Kon. 24:17: Mattanja krijgt de naam
+                    Zedekia)
+
+    Jeremia 46:2 (bibjere046:02, kanttekening 4)
+      Staat er:     item Iesa. 12.9.
+      Waarom:       Jesaja 12 heeft 6 verzen
+      Bedoeld:      onbekend (mogelijk Jes. 10:9: ‘Is niet Calno gelijck
+                    Carchemis?’)
+
+    Ezechiël 19:4 (bibezec019:04, kanttekening 13)
+      Staat er:     Siet 2.Reg. 33. versen 33, 34.
+      Waarom:       2 Koningen heeft 25 hoofdstukken
+      Bedoeld:      onbekend (mogelijk 2 Kon. 23:33, 34: Joahaz door Farao
+                    Necho weggevoerd)
+
+    Ezechiël 29:10 (bibezec029:10, kanttekening 24)
+      Staat er:     Ier. 44.41.
+      Waarom:       Jeremia 44 heeft 30 verzen
+      Bedoeld:      Jer. 44:1 (cijfer 4 dubbel gezet; Jer. 44:1 noemt
+                    Migdol)
+
+    Zacharia 14:16 (bibzach014:16, kanttekening 73)
+      Staat er:     Siet Levit. cap. 24. vers 34, etc.
+      Waarom:       Leviticus 24 heeft 23 verzen
+      Bedoeld:      onbekend (mogelijk Lev. 23:34: het Loofhuttenfeest)
+
+    Mattheüs 15:13 (bibmatt015:13, kruisverwijzing i)
+      Staat er:     1.Ioan. 15.2.
+      Waarom:       1 Johannes heeft 5 hoofdstukken
+      Bedoeld:      onbekend (mogelijk Joh. 15:2: ‘Alle rancke die in my
+                    geen vrucht en draeght, die neemt hy wech’)
+
+    Lucas 1:53 (bibluca001:53, kruisverwijzing a)
+      Staat er:     Psalm 43.11
+      Waarom:       Psalm 43 heeft 5 verzen
+      Bedoeld:      Ps. 34:11 (cijfers omgedraaid)
+
+    Johannes 3:17 (bibjoha003:17, kruisverwijzing q)
+      Staat er:     Luce 9.39. Ioan. 9.56. ende 12.47.
+      Waarom:       Johannes 9 heeft 41 verzen
+      Bedoeld:      Luk. 9:56 en Joh. 9:39 (versnummers 39 en 56 verwisseld;
+                    Luk. 9:56 ‘niet gekomen om … te verderven’, Joh. 9:39
+                    ‘tot een oordeel in dese werelt gekomen’)
+
+    Johannes 8:38 (bibjoha008:38, kruisverwijzing a)
+      Staat er:     Ioan. 33.11.
+      Waarom:       Johannes heeft 21 hoofdstukken
+      Bedoeld:      Joh. 3:11 (cijfer 3 dubbel gezet; ‘getuygen dat wy
+                    gesien hebben’)
+
+    Johannes 12:31 (bibjoha012:31, kanttekening 37)
+      Staat er:     Ps. 138. vers 18.
+      Waarom:       Psalm 138 heeft 8 verzen
+      Bedoeld:      onbekend
+
+    Johannes 19:25 (bibjoha019:25, kruisverwijzing l)
+      Staat er:     Luce 43.49.
+      Waarom:       Lucas heeft 24 hoofdstukken
+      Bedoeld:      onbekend (mogelijk Luk. 23:49: de vrouwen die van verre
+                    stonden)
+
+    Handelingen 9:3 (bibhand009:03, kruisverwijzing c)
+      Staat er:     2.Cor. 21.2.
+      Waarom:       2 Korinthe heeft 13 hoofdstukken
+      Bedoeld:      2 Kor. 12:2 (cijfers omgedraaid; ‘opgetrocken … tot in
+                    den derden hemel’)
+
+    Kolossenzen 1:10 (bibkolo001:10, kruisverwijzing i)
+      Staat er:     1.Joan. 15.16.
+      Waarom:       1 Johannes heeft 5 hoofdstukken
+      Bedoeld:      onbekend (mogelijk Joh. 15:16: ‘dat ghy soudt henen gaen
+                    ende vrucht dragen’)
+
+    Judas 1:18 (bibjuda001:18, kruisverwijzing x)
+      Staat er:     Actor. 30.29.
+      Waarom:       Handelingen heeft 28 hoofdstukken
+      Bedoeld:      onbekend (mogelijk Hand. 20:29: ‘sware wolven’ na
+                    Paulus’ vertrek)
+
+1.3.2 Verwijzing bestaat wel, maar past inhoudelijk niet (3)
+
+    Mattheüs 24:42 (bibmatt024:42, kruisverwijzing g)
+      Staat er:     Matth. cap. 25. vers 31.
+      Waarom:       Matt. 25 heeft 46 verzen: bestaat
+      Bedoeld:      onbekend (mogelijk Matth. 25:13, ‘Waeckt dan’, cijfers
+                    omgedraaid)
+
+    Kolossenzen 1:13 (bibkolo001:13, kruisverwijzing l)
+      Staat er:     Matth. 3.17. ende 17.15.
+      Waarom:       Matt. 17 heeft 27 verzen: bestaat
+      Bedoeld:      Matt. 17:5 (cijfer 1 toegevoegd; kanttekening 27 bij
+                    hetzelfde vers noemt ‘Matth. 3.17. en 17.5.’)
+
+    Jakobus 2:23 (bibjaco002:23, kruisverwijzing m)
+      Staat er:     Genes. 5.6.
+      Waarom:       Gen. 5 heeft 32 verzen: bestaat
+      Bedoeld:      Gen. 15:6 (cijfer 1 weggevallen; ‘hy geloofde in den
+                    HEERE’)
+
+1.3.3 Twijfelgevallen (6)
+
+Bij deze verwijzingen hangt het oordeel af van de lezing van ‘boven’,
+‘onder’ of een kaal ‘cap. N’. Vier verwijzingen naar ‘Eccles.’ (bij Gen.
+50:10, Pred. 7:1, Jes. 38:3 en Klaagl. 1:9) bedoelen Ecclesiasticus
+(Jezus Sirach); daar bestaan ze en passen ze, dus die zijn geen fout.
+
+    Richteren 10:16 (bibrich010:16, kanttekening 21)
+      Staat er:     ond. 22.16.
+      Waarom:       Richteren heeft 21 hoofdstukken
+      Bedoeld:      onbekend (mogelijk Richt. 16:16: kanttekening 29 daar
+                    heeft dezelfde uitleg ‘verkort … afmaeyt’)
+      Opmerking:    ‘ond.’-verwijzing (binnen het eigen boek); volgens de
+                    opdracht als twijfelgeval opgenomen
+
+    Richteren 17:1 (bibrich017:01, kanttekening 1)
+      Staat er:     vergelijcken Iosu. 19.47. met boven 23.15.
+      Waarom:       Richteren heeft 21 hoofdstukken
+      Bedoeld:      onbekend
+      Opmerking:    ‘boven’-verwijzing; onzeker of ‘boven’ hier Richteren
+                    bedoelt (Joz. 23:15 bestaat wel)
+
+    Jona 3:7 (bibjona003:07, kanttekening 17)
+      Staat er:     vergel. boven 2. op vers 11.
+      Waarom:       Jona 2 heeft 10 verzen in de SV
+      Bedoeld:      onbekend (mogelijk Jona 2:10, dat in de Hebreeuwse
+                    telling 2:11 is; kanttekening 26 daar legt ‘seggen’ uit
+                    als ‘gebieden’)
+      Opmerking:    ‘boven’-verwijzing, en mogelijk een andere versindeling
+                    (Hebreeuwse telling)
+
+    Hosea 7:8 (bibhose007:08, kanttekening 27)
+      Staat er:     niet tegenstaende Godts straffen, waer van vers 28.
+      Waarom:       Hosea 7 heeft 16 verzen
+      Bedoeld:      onbekend
+      Opmerking:    ‘28’ kan het nummer van een kanttekening zijn:
+                    kanttekening 28 (bij vers 9) noemt voorbeelden van Gods
+                    straffen
+
+    Genesis 29:30 (bibgene029:30, kanttekening 34)
+      Staat er:     Mal. 2.15. Siet oock de aenteeckeninge op cap. 4. vers
+                    19.
+      Waarom:       als vervolg op Mal. gelezen: Maleachi 4 heeft 6 verzen
+      Bedoeld:      Gen. 4:19 (bestaat; Lamech neemt twee vrouwen)
+      Opmerking:    ‘cap. 4. vers 19’ verwijst vrijwel zeker naar het eigen
+                    boek (Genesis); dan bestaat de verwijzing
+
+    Filippenzen 3:19 (bibfili003:19, kanttekening 78)
+      Staat er:     Apoc. cap. 19. versen 20, 21. Siet oock cap. 1. vers 28.
+      Waarom:       als vervolg op Apoc. gelezen: Openbaring 1 heeft 20
+                    verzen
+      Bedoeld:      Fil. 1:28 (bestaat; ‘een bewijs des verderfs’)
+      Opmerking:    ‘cap. 1. vers 28’ verwijst vrijwel zeker naar het eigen
+                    boek (Filippenzen); dan bestaat de verwijzing
+
+
+1.4 Folio-markeringen als tekst, midden in een woord
+----------------------------------------------------
+
+Elders zijn de folio- en kolommarkeringen in versie B omgezet naar <pb/>,
+maar in drie verzen in Genesis staan ze nog als tekst, met een spatie na de
+openingshaak:
+
+    Genesis 43:8   bibgene043:08   va-[ fol. 22r\Josephs Broeders.]der
+    Genesis 44:5   bibgene044:05   uyt-[ fol. 22v\Iosephs-<hi rend="rechtsgelijnd"/>-broeders.]drinckt
+    Genesis 47:9   bibgene047:09   vreemdelinghschap-[ fol. 24r\Honger in Egypten.]pen
+
+
+1.5 Afbreekstreepje met spatie (afgebroken woord niet hersteld)
+---------------------------------------------------------------
+
+    Jeremia 48:5        bibjere048:05   kanttekening: jammer- geschrey
+                                        (elders in hetzelfde vers: jammer-geschrey)
+    Klaagliederen 1:12  bibklaa001:12   kanttekening: u- lieden
+                                        (eerder in dezelfde noot: u-lieden)
+    Markus 11:18        bibmarc011:18   kanttekening: sou- aenhangen
+    Galaten 3:19        bibgala003:19   kanttekening: mede- erfgenamen
+    Galaten 4:7         bibgala004:07   kanttekening: mede- erfgenamen
+    3 Ezra 5:28         bib3ezr005:28   negen-en- dertigh
+
+
+1.6 Spatie na de openingshaak van een toevoeging
+------------------------------------------------
+
+    Exodus 29:9     bibexod029:09   [ <hi rend="i">namelick</hi>]
+    2 Koningen 2:2  bib2kon002:02   [ <hi rend="i">Soo waerachtigh als</hi>]
+
+
+1.7 Apostrof
+------------
+
+In versie A stond vrijwel overal de gekrulde apostrof (’t, t’samen, in’t);
+een rechte apostrof kwam alleen voor in 2 Kron. 21:12, 24:7 en 24:25,
+Ezech. 33:5, Jona 3:9 (d'aenteeck.), Zach. 1:1 en Fil. 4:3.
+
+In versie B is een groot deel omgezet naar de rechte apostrof, maar niet
+alles. Er staat nu ruim 7.700 keer 't tegen ruim 1.600 keer ’t, en t'samen
+steeds recht, terwijl in’t en uw’ nog de gekrulde vorm hebben. Mogelijk is
+dat een onbedoeld gevolg van een omzetting.
+
+
+1.8 Kleinere punten
+-------------------
+
+ - Jeremia 29:6 (bibjere029:06) en 42:16 (bibjere042:16): het vers is
+   midden in de zin over twee <p>-elementen verdeeld, bij 42:16 tussen
+   ‘achter’ en ‘aenkleven’. Misschien volgt dat de druk, maar het lijkt
+   eerder een overblijfsel van een regelovergang.
+ - Jeremia 15:21 (bibjere015:21): het vers eindigt met een leeg <p>.
+ - Mattheüs 27:9 (bibmatt027:09), kanttekening over ‘de letteren <Ιȣ̃> ende
+   <ζȣ̃>’: de ou-ligatuur is gecodeerd als U+0223 (Latijnse kleine letter
+   ou) plus een combinerende tilde. Dat is geen fout, maar wie in het Grieks
+   zoekt, vindt deze woorden zo niet. Wij hebben er οῦ van gemaakt.
+ - Woorden die over een pagina- of kolomgrens zijn afgebroken, houden in
+   versie B hun afbreekstreepje in de tekst (bijvoorbeeld
+   Repu-<pb n="*2v" ed="fol."/>blijcken). Dat gebeurt op 142 plaatsen. Voor
+   zoeken en hergebruik zou het helpen als zulke afbrekingen herkenbaar
+   zijn, bijvoorbeeld met break="no" op het <pb/>-element.
+
+
+DEEL 2. IN VERSIE A, INMIDDELS OPGELOST IN VERSIE B
+===================================================
+
+Ter volledigheid; hier hoeft niets meer aan te gebeuren.
+
+ - Kolom- en foliomarkeringen als tekst in de verzen: 1.290 keer [kolom],
+   [kolom 2], [kolom 3] of [kolom 4] en acht keer [fol. ...] (Exod. 25:4,
+   Hebr. 3:4, 5:7, 6:9, 7:9, 11:18, 12:20, 1 Joh. 5:7). In 171 gevallen
+   stond de markering midden in een afgebroken woord (inne-[kolom 2]men),
+   soms zonder afbreekstreepje (droe[kolom]gen in 2 Kron. 12:11).
+ - [afbeelding] als tekst in Gen. 4:10 en na het slot van Openbaring 22.
+ - Verscodes met vier cijfers in Ezechiël 10 en 11 (bibezec0010:01 enz.).

@@ -6,7 +6,9 @@ The modernised text of the Statenvertaling produced by this project — the
 contents of `output/`, `parallelbijbel/`, the rendered viewer data in
 `docs/inputs/`, and any derived publication of the modernised verses — is
 licensed under the Creative Commons Attribution-ShareAlike 4.0 International
-License (CC BY-SA 4.0).
+License (CC BY-SA 4.0). This license does not cover the 1657 source text that
+appears in some of these files alongside the modernisation; see the note on
+the source text below.
 
 You are free to:
 
@@ -34,6 +36,20 @@ A human-readable summary is available at:
 
   https://creativecommons.org/licenses/by-sa/4.0/
 
-Note on the source text: the underlying Statenvertaling 1657 (2e druk) is in
-the public domain. This license applies to the modernised text and editorial
-additions produced by this project, not to the public-domain source.
+Note on the source text: the 1657 text in this repository is the digital
+transcription of the Statenvertaling 1657 (2nd edition) made by volunteers of
+the Stichting Vrijwilligersnetwerk Nederlandse Taal (SVNT), edited by Nicoline
+van der Sijs and Hans Beelen (DANS/DBNL, 2012). It appears alongside the
+modernisation: in the left-hand column of the parallel-bible PDFs, in the
+`original` field of the files in `output/`, and in the comparison viewer and
+files in `docs/`.
+
+  - The transcription is included for scientific research only. It is not
+    licensed under CC BY-SA 4.0 or under the MIT license of the code.
+  - By agreement between the SVNT and the Nederlands-Vlaams Bijbelgenootschap
+    (NBG), the NBG is the sole publisher of this text for a general audience.
+  - Publishing the 1657 text from this repository elsewhere, in any form,
+    requires prior permission from the NBG.
+
+This license applies only to the modernised text and editorial additions
+produced by this project.
